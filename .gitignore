@@ -13,3 +13,8 @@ desktop.ini
 # Environment variables (for future use if needed)
 .env
 .env.local
+
+# Images
+.Images/*
+.Images
+node_modules

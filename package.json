@@ -1,0 +1,22 @@
+{
+  "name": "dokyuu-portfolio",
+  "version": "1.0.0",
+  "description": "Dokyuu's artist portfolio website",
+  "type": "module",
+  "scripts": {
+    "dev": "live-server .",
+    "build": "echo 'No build needed for static site'"
+  },
+  "keywords": [
+    "portfolio",
+    "artist"
+  ],
+  "author": "Dokyuu",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  },
+  "dependencies": {
+    "lucide": "^0.458.0"
+  }
+}

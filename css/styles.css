@@ -1,41 +1,845 @@
-/* Reset default browser styles */
+/* reset */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* Root variables - easy to change colors/fonts throughout the site */
+/* cozy indie theme with art software aesthetic */
 :root {
-    --primary-color: #f4a6c3;
-    --secondary-color: #f8e1e8;
-    --text-color: #4a4a4a;
-    --background-color: #fffbf7;
+    /* dark panel colours */
+    --bg-dark: #2a2a2e;
+    --bg-darker: #1f1f23;
+    --bg-panel: #35353a;
+    --border: #4a4a4f;
+    --text: #e0e0e0;
+    --text-dim: #9a9a9f;
+
+    /* accent - soft blue */
+    --accent: #5b8dbf;
+    --accent-hover: #709ec9;
+    --hover: #3f3f44;
+
+    /* canvas/content colours - warm and cozy */
+    --canvas-bg: #faf8f5;
+    --canvas-text: #2a2a2e;
+    --canvas-text-dim: #6a6a6e;
+    --canvas-accent: #d4a5a5;
+    --pink-soft: #f4d4d4;
+    --purple-soft: #d4c4e8;
+    --blue-soft: #c4d8e8;
 }
 
-/* Body styles */
+/* base */
+html, body {
+    height: 100%;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
 body {
-    font-family: 'Arial', sans-serif;
-    background-color: var(--background-color);
-    color: var(--text-color);
-    line-height: 1.6;
+    background: var(--bg-dark);
+    color: var(--text);
 }
 
-/* Container for content */
-.container {
-    max-width: 1200px;
+/* app container */
+.app {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* menubar */
+.menubar {
+    height: 40px;
+    background: var(--bg-darker);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+.app-name {
+    font-weight: 500;
+    letter-spacing: 0.3px;
+}
+
+.zoom {
+    color: var(--text-dim);
+    font-size: 12px;
+}
+
+/* workspace */
+.workspace {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    min-height: 0;
+}
+
+/* toolbar with tools */
+.toolbar {
+    width: 60px;
+    background: var(--bg-panel);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 4px;
+    flex-shrink: 0;
+    gap: 16px;
+}
+
+.tools {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.tool {
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+    transition: all 0.2s ease;
+    padding: 0;
+}
+
+.tool:hover {
+    background: var(--hover);
+}
+
+.tool.active {
+    background: var(--accent);
+    color: white;
+}
+
+.tool svg {
+    pointer-events: none;
+}
+
+/* color section */
+.color-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.color-indicator {
+    position: relative;
+    width: 36px;
+    height: 36px;
+}
+
+.fg-color,
+.bg-color {
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--text);
+    border-radius: 3px;
+    cursor: pointer;
+    position: absolute;
+}
+
+.fg-color {
+    top: 0;
+    left: 0;
+    z-index: 2;
+}
+
+.bg-color {
+    bottom: 0;
+    right: 0;
+    z-index: 1;
+}
+
+.mini-swatches {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px;
+}
+
+.mini-swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 3px;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    transition: all 0.15s ease;
+}
+
+.mini-swatch:hover {
+    transform: scale(1.1);
+    border-color: var(--accent);
+}
+
+/* canvas area */
+.canvas-area {
+    flex: 1;
+    background: var(--bg-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    overflow: auto;
+}
+
+.canvas {
+    background: var(--canvas-bg);
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    width: 100%;
+    max-width: 900px;
+    height: 700px;
+    position: relative;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* layer content system */
+.layer-content {
+    width: 100%;
+    min-height: 100%;
+    padding: 60px 40px;
+    flex-shrink: 0;
+}
+
+.layer-content.hidden {
+    display: none;
+}
+
+/* profile section - home */
+.profile-section {
+    max-width: 600px;
     margin: 0 auto;
-    padding: 20px;
+    text-align: center;
 }
 
-/* Heading styles */
-h1 {
-    color: var(--primary-color);
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
+.pfp-container {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 24px;
 }
 
-/* Paragraph styles */
-p {
+.pfp {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 4px solid white;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.pfp-decoration {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    opacity: 0.05;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.artist-name {
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: var(--canvas-text);
+    margin-bottom: 8px;
+    letter-spacing: -1.5px;
+}
+
+.artist-bio {
+    font-size: 1.25rem;
+    color: var(--canvas-text-dim);
+    margin-bottom: 6px;
+    font-weight: 400;
+}
+
+.artist-tagline {
+    font-size: 1rem;
+    color: var(--canvas-accent);
+    margin-bottom: 32px;
+    font-weight: 400;
+}
+
+.about-text {
+    max-width: 500px;
+    margin: 0 auto 32px;
+    line-height: 1.7;
+    color: var(--canvas-text-dim);
+}
+
+.about-text p {
+    margin-bottom: 12px;
+}
+
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    margin-bottom: 48px;
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background: white;
+    color: var(--canvas-text-dim);
+    text-decoration: none;
+    font-size: 0.95rem;
+    border-radius: 20px;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.social-links a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(91, 141, 191, 0.2);
+}
+
+.social-links a svg {
+    flex-shrink: 0;
+}
+
+.featured-work {
+    margin-top: 48px;
+}
+
+.featured-work h3 {
     font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--canvas-text);
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+}
+
+.featured-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.art-item {
+    aspect-ratio: 1;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 3px solid white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease;
+    background: var(--canvas-bg);
+}
+
+.art-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.art-item:hover {
+    transform: scale(1.05);
+}
+
+.art-placeholder {
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, var(--blue-soft) 0%, var(--purple-soft) 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    border: 3px solid white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease;
+}
+
+.art-placeholder:hover {
+    transform: scale(1.05);
+}
+
+/* gallery section */
+.gallery-section {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--canvas-text);
+    margin-bottom: 8px;
+    text-align: center;
+    letter-spacing: -1px;
+}
+
+.section-subtitle {
+    font-size: 1rem;
+    color: var(--canvas-accent);
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.gallery-item {
+    position: relative;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 12px;
+    border: 3px solid white;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    background: var(--canvas-bg);
+}
+
+.gallery-item img:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.art-placeholder.large {
+    aspect-ratio: 3/4;
+    background: linear-gradient(135deg, var(--pink-soft) 0%, var(--purple-soft) 50%, var(--blue-soft) 100%);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 3rem;
+    border: 3px solid white;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.art-placeholder.large:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.art-placeholder.large p {
+    font-size: 0.9rem;
+    color: var(--canvas-text-dim);
+    font-weight: 500;
+}
+
+/* commissions section */
+.commissions-section {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.pricing-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    margin-bottom: 48px;
+}
+
+.price-card {
+    background: white;
+    border-radius: 16px;
+    padding: 28px 24px;
+    border: 3px solid var(--pink-soft);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.price-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.price-card.featured {
+    border-color: var(--accent);
+    background: linear-gradient(135deg, rgba(91, 141, 191, 0.05) 0%, rgba(212, 196, 232, 0.05) 100%);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--canvas-bg);
+}
+
+.card-header h3 {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--canvas-text);
+    text-transform: lowercase;
+}
+
+.price {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.price-features {
+    list-style: none;
+}
+
+.price-features li {
+    padding: 8px 0;
+    color: var(--canvas-text-dim);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.commission-info {
+    display: grid;
+    gap: 20px;
+}
+
+.info-box {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    border-left: 4px solid var(--canvas-accent);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.info-box h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--canvas-text);
+    margin-bottom: 8px;
+    text-transform: lowercase;
+}
+
+.info-box p {
+    color: var(--canvas-text-dim);
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+/* layers panel */
+.layers-panel {
+    width: 280px;
+    background: var(--bg-panel);
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.panel-header {
+    height: 40px;
+    background: var(--bg-darker);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    font-size: 13px;
+    font-weight: 500;
+    flex-shrink: 0;
+}
+
+.layers-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+}
+
+/* layer item */
+.layer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 8px;
+    border-radius: 6px;
+    margin-bottom: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.layer:hover {
+    background: var(--hover);
+}
+
+.layer.active {
+    background: var(--accent);
+    border-color: var(--accent-hover);
+}
+
+.layer.active .layer-name {
+    color: white;
+    font-weight: 500;
+}
+
+.layer.active .layer-preview {
+    border-color: var(--accent-hover);
+}
+
+.layer.active .layer-preview svg {
+    color: white;
+}
+
+.layer-preview {
+    width: 36px;
+    height: 36px;
+    background-image:
+        linear-gradient(45deg, #3a3a3f 25%, transparent 25%),
+        linear-gradient(-45deg, #3a3a3f 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #3a3a3f 75%),
+        linear-gradient(-45deg, transparent 75%, #3a3a3f 75%);
+    background-size: 8px 8px;
+    background-position: 0 0, 0 4px, 4px -4px, -4px 0px;
+    background-color: #2a2a2e;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.layer-preview svg {
+    color: var(--accent);
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+}
+
+.layer-name {
+    flex: 1;
+    font-size: 13px;
+    color: var(--text);
+    transition: color 0.2s ease;
+}
+
+/* scrollbar styling */
+.layers-list::-webkit-scrollbar,
+.canvas::-webkit-scrollbar,
+.layer-content::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.layers-list::-webkit-scrollbar-track,
+.canvas::-webkit-scrollbar-track,
+.layer-content::-webkit-scrollbar-track {
+    background: var(--bg-panel);
+}
+
+.layers-list::-webkit-scrollbar-thumb,
+.canvas::-webkit-scrollbar-thumb,
+.layer-content::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 4px;
+}
+
+.layers-list::-webkit-scrollbar-thumb:hover,
+.canvas::-webkit-scrollbar-thumb:hover,
+.layer-content::-webkit-scrollbar-thumb:hover {
+    background: var(--text-dim);
+}
+
+/* responsive */
+@media (max-width: 968px) {
+    .workspace {
+        flex-direction: column-reverse;
+    }
+
+    .layers-panel {
+        width: 100%;
+        height: auto;
+        max-height: 200px;
+        border-left: none;
+        border-top: 1px solid var(--border);
+    }
+
+    .layers-list {
+        display: flex;
+        flex-direction: row;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 12px;
+    }
+
+    .layer {
+        flex-direction: column;
+        min-width: 80px;
+        padding: 12px 8px;
+        text-align: center;
+    }
+
+    .layer-name {
+        font-size: 11px;
+    }
+
+    .toolbar {
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 8px;
+        flex-direction: row;
+        gap: 8px;
+        overflow-x: auto;
+    }
+
+    .tools {
+        flex-direction: row;
+        gap: 4px;
+    }
+
+    .tool {
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+    }
+
+    .color-section {
+        flex-direction: row;
+        margin-left: auto;
+        margin-top: 0;
+    }
+
+    .color-indicator {
+        width: 32px;
+        height: 32px;
+    }
+
+    .fg-color,
+    .bg-color {
+        width: 20px;
+        height: 20px;
+    }
+
+    .canvas-area {
+        padding: 20px;
+    }
+
+    .canvas {
+        height: 600px;
+    }
+
+    .layer-content {
+        padding: 40px 24px;
+    }
+
+    .artist-name {
+        font-size: 2.5rem;
+    }
+
+    .artist-bio {
+        font-size: 1.1rem;
+    }
+
+    .artist-tagline {
+        font-size: 0.9rem;
+    }
+
+    .featured-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }
+
+    .pricing-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 16px;
+    }
+}
+
+@media (max-width: 640px) {
+    .canvas {
+        height: 500px;
+    }
+
+    .pfp-container {
+        width: 110px;
+        height: 110px;
+    }
+
+    .pfp {
+        width: 90px;
+        height: 90px;
+        border: 3px solid white;
+    }
+
+    .pfp-decoration {
+        width: 110px;
+        height: 110px;
+    }
+
+    .artist-name {
+        font-size: 2rem;
+    }
+
+    .artist-bio {
+        font-size: 1rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .social-links {
+        flex-direction: column;
+        align-items: stretch;
+        max-width: 280px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .social-links a {
+        justify-content: center;
+    }
+
+    .featured-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
