@@ -15,6 +15,6 @@ desktop.ini
 .env.local
 
 # Images
-.Images/*
-.Images
+.images/*
+.images
 node_modules
