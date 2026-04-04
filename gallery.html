@@ -3,96 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Dokyuu - Art Gallery">
-    <title>dokyuu.psd - gallery</title>
+    <meta name="description" content="dokyuu — gallery">
+    <title>dokyuu — gallery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,300;1,9..144,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    <div class="app">
-        <!-- Top Menu Bar -->
-        <div class="menubar">
-            <div class="menu-left">
-                <span class="app-name">dokyuu.psd</span>
-            </div>
-            <div class="menu-right">
-                <span class="zoom">100%</span>
-            </div>
-        </div>
 
-        <!-- Main Workspace -->
-        <div class="workspace">
-            <!-- Canvas Area -->
-            <div class="canvas-area">
-                <div class="canvas gallery-canvas">
-                    <div class="gallery-grid-canvas">
-                        <div class="gallery-placeholder">
-                            <i data-lucide="image" style="width: 48px; height: 48px; color: #ccc;"></i>
-                            <p>artwork 1</p>
-                        </div>
-                        <div class="gallery-placeholder">
-                            <i data-lucide="image" style="width: 48px; height: 48px; color: #ccc;"></i>
-                            <p>artwork 2</p>
-                        </div>
-                        <div class="gallery-placeholder">
-                            <i data-lucide="image" style="width: 48px; height: 48px; color: #ccc;"></i>
-                            <p>artwork 3</p>
-                        </div>
-                        <div class="gallery-placeholder">
-                            <i data-lucide="image" style="width: 48px; height: 48px; color: #ccc;"></i>
-                            <p>artwork 4</p>
-                        </div>
-                        <div class="gallery-placeholder">
-                            <i data-lucide="image" style="width: 48px; height: 48px; color: #ccc;"></i>
-                            <p>artwork 5</p>
-                        </div>
-                        <div class="gallery-placeholder">
-                            <i data-lucide="image" style="width: 48px; height: 48px; color: #ccc;"></i>
-                            <p>artwork 6</p>
-                        </div>
-                    </div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="garland" aria-hidden="true"></div>
+
+    <header>
+        <h1>dokyuu</h1>
+        <p class="header-sub">digital artist &amp; illustrator</p>
+    </header>
+
+    <nav>
+        <a href="index.html" class="tab" style="text-decoration:none">home</a>
+        <a href="gallery.html" class="tab active" style="text-decoration:none">gallery</a>
+        <a href="index.html" class="tab" style="text-decoration:none">commissions</a>
+    </nav>
+
+    <main>
+        <div class="section active" style="display:block">
+            <div class="stamp">gallery <em>— 002 works</em></div>
+            <div class="gallery-grid">
+                <div class="g-cell">
+                    <img src="images/New_Drawing_29.png" alt="artwork">
+                    <span class="g-num">001</span>
                 </div>
-            </div>
-
-            <!-- Layers Panel -->
-            <div class="layers-panel">
-                <div class="panel-header">
-                    <span>Layers</span>
-                </div>
-                <div class="layers-list">
-                    <div class="layer hidden" data-layer="commissions">
-                        <button class="layer-visibility">
-                            <i data-lucide="eye-off"></i>
-                        </button>
-                        <div class="layer-preview">
-                            <i data-lucide="dollar-sign"></i>
-                        </div>
-                        <a href="commissions.html" class="layer-name">commissions</a>
-                    </div>
-
-                    <div class="layer active" data-layer="gallery" data-page="gallery">
-                        <button class="layer-visibility">
-                            <i data-lucide="eye"></i>
-                        </button>
-                        <div class="layer-preview">
-                            <i data-lucide="image"></i>
-                        </div>
-                        <a href="gallery.html" class="layer-name">gallery</a>
-                    </div>
-
-                    <div class="layer hidden" data-layer="home">
-                        <button class="layer-visibility">
-                            <i data-lucide="eye-off"></i>
-                        </button>
-                        <div class="layer-preview bg"></div>
-                        <a href="index.html" class="layer-name">home</a>
-                    </div>
+                <div class="g-cell">
+                    <img src="images/roblox.png" alt="artwork">
+                    <span class="g-num">002</span>
                 </div>
             </div>
         </div>
-    </div>
+    </main>
 
-    <!-- Lucide Icons CDN -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="js/script.js"></script>
+    <footer>
+        <span>dokyuu ✿ 2024</span>
+        <span class="cat-num">CAT–001</span>
+    </footer>
+
 </body>
 </html>

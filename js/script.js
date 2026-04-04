@@ -1,47 +1,65 @@
-// simple layer navigation - one layer at a time, like opening a file in photoshop
 document.addEventListener('DOMContentLoaded', () => {
-    const layers = document.querySelectorAll('.layer');
-    const layerContents = document.querySelectorAll('.layer-content');
 
-    layers.forEach(layer => {
-        layer.addEventListener('click', () => {
-            const layerName = layer.dataset.layer;
+    // ── section nav ──────────────────────────────────
+    const tabs = document.querySelectorAll('.tab');
+    const sections = document.querySelectorAll('.section');
 
-            // remove active from all layers
-            layers.forEach(l => l.classList.remove('active'));
-
-            // add active to clicked layer
-            layer.classList.add('active');
-
-            // hide all content
-            layerContents.forEach(content => {
-                content.classList.add('hidden');
-            });
-
-            // show corresponding content
-            const targetContent = document.querySelector(`.layer-content[data-content="${layerName}"]`);
-            if (targetContent) {
-                targetContent.classList.remove('hidden');
-            }
-
-            // scroll canvas to top when switching layers
-            const canvas = document.querySelector('.canvas');
-            if (canvas) {
-                canvas.scrollTop = 0;
-            }
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            const target = tab.dataset.s;
+            tabs.forEach(t => t.classList.remove('active'));
+            sections.forEach(s => s.classList.remove('active'));
+            tab.classList.add('active');
+            document.querySelector(`.section[data-s="${target}"]`)?.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         });
     });
 
-    // tool selection
-    const tools = document.querySelectorAll('.tool');
-    tools.forEach(tool => {
-        tool.addEventListener('click', () => {
-            tools.forEach(t => t.classList.remove('active'));
-            tool.classList.add('active');
-        });
+
+    // ── guestbook ────────────────────────────────────
+    const form      = document.getElementById('gb-form');
+    const nameIn    = document.getElementById('gb-name-in');
+    const msgIn     = document.getElementById('gb-msg-in');
+    const entries   = document.getElementById('gb-entries');
+
+    // load saved entries from localStorage
+    const saved = JSON.parse(localStorage.getItem('gb-entries') || '[]');
+    saved.forEach(e => addEntry(e.name, e.msg, e.ts, false));
+
+    form?.addEventListener('submit', e => {
+        e.preventDefault();
+        const name = nameIn.value.trim();
+        const msg  = msgIn.value.trim();
+        if (!name || !msg) return;
+
+        const ts = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+        addEntry(name, msg, ts, true);
+
+        // persist
+        const all = JSON.parse(localStorage.getItem('gb-entries') || '[]');
+        all.push({ name, msg, ts });
+        localStorage.setItem('gb-entries', JSON.stringify(all));
+
+        nameIn.value = '';
+        msgIn.value  = '';
     });
 
-    // welcome message
-    console.log('%c✿ dokyuu.psd loaded ✿', 'color: #d4a5a5; font-size: 14px; font-weight: bold;');
-    console.log('%cbuilt with love & no frameworks', 'color: #5b8dbf; font-size: 12px;');
+    function addEntry(name, msg, ts, prepend) {
+        const div = document.createElement('div');
+        div.className = 'gb-entry';
+        div.innerHTML = `
+            <p class="gb-name">${esc(name)} <span class="gb-ts">${esc(ts)}</span></p>
+            <p class="gb-msg">${esc(msg)}</p>
+        `;
+        if (prepend) {
+            entries.insertBefore(div, entries.firstChild);
+        } else {
+            entries.appendChild(div);
+        }
+    }
+
+    function esc(str) {
+        return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
 });
